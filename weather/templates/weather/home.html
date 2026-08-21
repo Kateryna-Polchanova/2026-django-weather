@@ -1,0 +1,56 @@
+{% extends 'weather/base.html' %}
+
+{% block content %}
+<h2>Weather Search</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input
+        type="text"
+        name="city"
+        placeholder="Enter city name"
+        required
+    >
+
+    <button type="submit">Search</button>
+</form>
+
+{% if error_message %}
+    <p>{{ error_message }}</p>
+{% endif %}
+
+{% if weather_data %}
+<div class="weather-box">
+    <h3>Weather in {{ weather_data.city }}</h3>
+
+    <p><strong>Temperature:</strong> {{ weather_data.temperature }} °C</p>
+    <p><strong>Humidity:</strong> {{ weather_data.humidity }}%</p>
+    <p><strong>Description:</strong> {{ weather_data.description }}</p>
+</div>
+{% endif %}
+
+<hr>
+
+<h2>Recent Searches</h2>
+
+<table>
+    <tr>
+        <th>City</th>
+        <th>Temperature</th>
+        <th>Humidity</th>
+        <th>Description</th>
+        <th>Date</th>
+    </tr>
+    {% for item in history %}
+    <tr>
+        <td>{{ item.city }}</td>
+        <td>{{ item.temperature }} °C</td>
+        <td>{{ item.humidity }}%</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.searched_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
